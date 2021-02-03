@@ -1,0 +1,1593 @@
+{{DISPLAYTITLE:Project Lifecycle Management}}
+
+=='''''<u>Project Initiative</u>'''''==
+
+===Background===
+
+*Current Situation
+*Problem Statement (Service Request)
+
+===Solution===
+
+*Objective & Scope
+*Solution Proposal
+*KPI  & Key Results
+
+===Role & Responsiblity===
+
+*Project Members
+*Stack Holders
+
+===Schedule===
+
+*Schedule Planning Table
+*Task Breakdown Table (WBS)
+
+===Resource===
+
+*Resource Budget Allocation
+*Resource Tracking Table
+
+  <br> 
+<HR />
+
+=='''''<u>Project Planning (Statement of Work)</u>'''''==
+
+===Phase Defintion===
+
+*項目執行要分成幾個Phase，每個Phase都要有 編碼(Phase ID) - 名稱(Phase Name) 和清楚的說明 (Phase Title)
+
+ ex. 
+   P0-Kickoff/ P1-Trial/ P2-Stable/ P3-Final/ P4-Tapeout
+   PA-Plan/ PB-Design/ PC-Prototype/ PD-Pilot/ PE-Production …
+{| class="wikitable"
+|+Phase Definition Table
+!Phase
+!Phase Title
+!Depend
+!Schedule
+!Duration(W)
+!PST(WW)
+!PFT(WW)
+!Budget(MD)
+|-
+|S4-Presale
+|Project Firmed
+|
+|
+|
+|
+|
+|
+|-
+|P0-Kickoff
+|Project Kicoff
+|
+|T0
+|1W
+|1934
+|1935
+|8
+|-
+|P1-Trial
+|Initial Design Trial Run
+|P0
+|T1 = T0 + 2W
+|8W
+|1936
+|1942
+|200
+|-
+|P2-Stable
+|Stable Design Implementation
+|
+|T2 = T1 + 6W
+|12W
+|1940
+|1946
+|400
+|-
+|P3-Final
+|Final Design Implementation
+|
+|T3 = T2 + 3W
+|8W
+|1943
+|1948
+|800
+|-
+|P4-Tapeout
+|Design Tapeout for Wafer Fabrication
+|P3
+|T4 = T3 + 8W
+|12W
+|1949
+|2001
+|10
+|-
+|P5-Pilot
+|Pilot Run Test with Assembled Chip
+|P4
+|T5 = T4 + 12W
+|4W
+|2001
+|2005
+|20
+|}
+
+ * Phase ID : Pxxx (project) / Sxxx (pre-sales)
+ * Phase Name : (PhaseID)-XXXXXXXXXXX
+ * Phase Title : less than 100 words
+ * Duration: Phase duration (W.D)
+ * PST : Phase Start Time (WW)
+ * PFT : Phase Finish Time
+ * Budget : Phase Budget Man MD
+{| class="wikitable"
+!Phase
+!Phase Title
+!Depend
+!Schedule
+!Duration(W)
+!PST
+!
+!1934
+!1935
+!1936
+!1937
+!1938
+!1939
+!1940
+!1941
+!1942
+!1943
+!1944
+!1945
+!1946
+!1947
+!1948
+!1949
+!1950
+!1951
+!1952
+!2001
+!2002
+!2003
+!2004
+!2005
+|-
+|S4-Presale
+|Project Firmed
+|
+|
+|
+|
+|
+| colspan="24" |
+|-
+|P0-Kickoff
+|Project Kicoff
+|
+|T0
+|1W
+|1934
+|
+|>>>>
+|>>>>
+| colspan="22" |
+|-
+|P1-Trial
+|Initial Design Trial Run
+|P0
+|T1 = T0 + 2W
+|8W
+|1936
+|
+| colspan="2" |
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+| colspan="15" |
+|-
+|P2-Stable
+|Stable Design Implementation
+|
+|T2 = T1 + 6W
+|12W
+|1940
+|
+| colspan="6" |
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+| colspan="11" |
+|-
+|P3-Final
+|Final Design Implementation
+|
+|T3 = T2 + 3W
+|8W
+|1943
+|
+| colspan="9" |
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+| colspan="9" |
+|-
+|P4-Tapeout
+|Design Tapeout for Wafer Fabrication
+|P3
+|T4 = T3 + 8W
+|12W
+|1949
+|
+| colspan="15" |
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+| colspan="4" |
+|-
+|P5-Pilot
+|Pilot Run Test with Assembled Chip
+|P4
+|T5 = T4 + 12W
+|4W
+|2001
+|
+| colspan="19" |
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|>>>>
+|}
+
+====Checkin Receivable Checklist====
+
+*Each Phase should have its own checkin checklist
+
+ ex. Phase checkin checklist
+   RP1-D01 : RTL code coverage Lint report
+   RP1-D02 : SDC constraint coverage report
+   RP1-D03 : Zero WL timing report
+
+{| class="wikitable"
+|+Checkin Reveiable Checklist
+!Phase
+!Receivable ID
+!Receiable Title
+!MUST
+|-
+|P0-Kickoff
+|RP0-D01
+|RFQ
+|Yes
+|-
+| rowspan="2" |P1-Trial
+|RP1-D01
+|RTL code coverage Lint report
+|No
+|-
+|RP1-D02
+|SDC constraint coverage report
+|Yes
+|-
+| rowspan="3" |P2-Stable
+|RP2-D01
+|Gate netlist screen report
+|Yes
+|-
+|RP2-D02
+|SDC constraint coverage report
+|No
+|-
+|RP2-D03
+|Floorplan file
+|Yes
+|-
+| rowspan="2" |P3-Final
+|RP3-D01
+|Gate netlist screen report
+|No
+|-
+|RP3-D02
+|SDC constraint coverage report
+|No
+|-
+|P4-Tapeout
+|RP4-D01
+|GDS file
+|No
+|-
+|P5-Pilot
+|RP5-D01
+|Good Die with CP
+|Yes
+|}
+
+====Deliverabvles and Signoff Criteria====
+
+*Each Phase should have its  signoff deliverable & criteria
+
+ ex. Phase Signoff criteria
+   XP1-D01-Q100  post APR Gate Netlist screen report
+   XP1-D02-Q200  Major corners timing report
+
+{| class="wikitable"
+|+Deliverable & Signoff Criteria
+!Phase
+!Deliverable ID
+!Deliverable Title
+!Check Item
+!Criteria
+!Waiveable
+|-
+|P0-Kickoff
+|XP0-D01
+|PO Contract
+|XP0-D01-Q000
+|Contract Signed
+|Yes
+|-
+| rowspan="2" |P1-Trial
+|XP1-D01
+|Floorplan File
+|XP1-D01-Q100
+|Congestion < 5%
+|No
+|-
+|XP1-D01
+|STA Report
+|XP1-D02-Q310
+|NVP < 1000
+|Yes
+|-
+| rowspan="3" |P2-Stable
+|XP2-D01
+|Floorplan File
+|XP2-D01-Q100
+|Congestion < 1%
+|Yes
+|-
+| rowspan="2" |XP2-D02
+| rowspan="2" |STA Report
+|XP2-D02-Q210
+|NVP <1000
+|No
+|-
+|XP2-D02-Q310
+|WNS < 0
+|Yes
+|-
+| rowspan="3" |P3-Final
+|XP3-D01
+|Floorplan File
+|XP3-D01-Q100
+|Congestion < 1%
+|No
+|-
+| rowspan="2" |XP3-D02
+| rowspan="2" |STA Report
+|XP3-D02-Q210
+|NVP < 0
+|No
+|-
+|XP3-D02-Q210
+|WNS < 0
+|No
+|-
+|P4-Tapeout
+|XP4-D01
+|GDS file
+|XP4-D01-Q400
+|DRC == 0
+|No
+|-
+|P5-Pilot
+|XP5-D01
+|Good Die with CP
+|XP5-D01-Q700
+|Yield > 70%
+|Yes
+|}
+ 
+
+<HR />
+
+===Milestone Checkpoint===
+
+*In each Phase, PM need to define serveral Milestones. When certain Milestone is achieved, the % progress of the phase should be pre-determined.
+
+ ex. M(PhaseID).(Progress)
+ 
+   MS4.80 "PO Price Confirmed by Customer"  （S4.progress = 80%）
+   MP2.70 "Timing Closure in Major Corners" （P2.progress = 70%）
+
+*In order to achieve a milestone, certain deliverables need to be received.
+
+ ex. D(PhaseID).(Progress)-F##-(DocumentName)
+ 
+  DP1.10-F01-RTL_Lint     : RTL code coverage Lint report
+  DP1.10-F02-SDC_Coverage : SDC constraint coverage report
+  DP1.10-F03-ZeroWL_STA   : Zero-wireload STA report
+{| class="wikitable"
+|+Phase Milestion Definition Table
+!Phase
+!Milestone ID
+!Milestone Title
+!Progress
+!Deliverabls
+!Comments
+|-
+| rowspan="4" |S4-PreSale
+|MS4.10
+|RFQ received
+|10%
+|DS4.10-F01-RFQ
+|
+|-
+|MS4.50
+|SoW draft sent to customer
+|50%
+|DS4.50-F01-SoW
+|
+|-
+|MS4.80
+|PO Price Confirmed by Customer
+|80%
+|DS4.80-F01-PO
+|
+|-
+|MS4.99
+|Contract Signed
+|100%
+|DS4.99-F01-Contract
+|
+|-
+| rowspan="4" |P0-Kickoff
+|MP0.00
+|Kicoff Phase Start
+|0%
+|DP0.00-F01-SoW
+|Sales request PM to host kick off meeting
+|-
+|MP0.10
+|Kickoff Meeting Hosted
+|10%
+|DP0.10-F01-MeetingMinutes
+|Review the SoW schedule with customer by PM/PL
+|-
+|MP0.30
+|Technology Library Download
+|30%
+|DP0.30-D01-TechLib
+|
+|-
+|MP0.99
+|SoW signed by customer
+|100%
+|DP0.99-F01-SoW
+|
+|-
+| rowspan="5" |P1-Trial
+|MP1.00
+|Trial Phase Start
+|0%
+|DP1.00-F01-WBS
+|PM host database delivery meeting
+|-
+|MP1.10
+|1st Trail Netlist Received
+|10%
+|DP1.10-D01-DesignData
+|Received database need to pass checkin checklist
+|-
+|MP1.50
+|Floorplan Discussion Meeting
+|50%
+|DP1.50-F01-MeetingMinutes
+|
+|-
+|MP1.80
+|PPA within target range
+|80%
+|DP1.80-F01-STA
+|
+|-
+|MP1.99
+|Trial run finished
+|100%
+|DP1.99-D01-TrialEvalReport
+|
+|-
+| rowspan="5" |P2-Stable
+|MP2.00
+|Stable Phase Start
+|0%
+|DP2.00-F01-WBS
+|
+|-
+|MP2.10
+|1st Stable Netlist Received
+|10%
+|DP2.10-D01-DesignData
+|
+|-
+|MP2.20
+|SDC constraint coverage > 95%
+|20%
+|DP2.20-F01-SDC_Coverage
+|
+|-
+|MP2.30
+|Floorplan file finalized
+|30%
+|DP2.30-F01-DEF
+|
+|-
+|MP2.99
+|Stable run finished
+|100%
+|DP2.99-D01-StableRunReport
+|
+|-
+| rowspan="5" |P3-Final
+|MP3.00
+|Final Phase Start
+|0%
+|DP3.00-D01-WBS
+|
+|-
+|MP3.10
+|Final Netlist Accepted
+|10%
+|DP3.10-D01-DesignData
+|
+|-
+|MP3.20
+|SDC constraint coverage > 99%
+|20%
+|DP3.20-F01-SDC_Coverage
+|
+|-
+|MP3.80
+|Timing Closure in major corners
+|80%
+|DP3.80-F01-STA
+|
+|-
+|MP3.99
+|Signoff review meeting
+|100%
+|DP3.99-F01-SignoffForm
+|Signoff document should be signed by customer
+|-
+| rowspan="3" |P4-Tapeout
+|MP4.10
+|GDS file ready for Tapeout
+|10%
+|DP4.00-D01-GDS
+|
+|-
+|MP4.50
+|GDS uploaded to Fab
+|50%
+|DP4.50-F01-TapeoutForm
+|
+|-
+|MP4.99
+|Wafer Fab out
+|100%
+|DP4.99-D01-Chip
+|
+|-
+| rowspan="3" |P5-Sample
+|MP5.10
+|Good Die with CP Received
+|10%
+|
+|
+|-
+|MP5.20
+|Assmbled Chip with FT
+|20%
+|
+|
+|-
+|MP5.99
+|Wafers produced >100 pcs
+|100%
+|
+|
+|}
+
+  
+  
+
+<HR />
+
+===Task Breakdown (WBS)===
+
+*The detail execution tasks need to be listed and tracked as below:
+*除了文字描述還要附上流程圖 (flow chart). 要有完整的SoP把task的執行順序，input/output資料描述正確, 分叉branch point的criteria要註明,
+
+ Task ID : T(PhaseID)-(TaskSN)
+ Task Title : Task desciption within 100 words
+ Type : Legal, Docment, Meeting, Execution
+ Owner : Owner in Role (AM,PM,PL,BE,FE), There should be only one owner for each task
+ PIC : Persons in Charged , PM (Project Manager), PL (Project Technical Lead), DC (Designer - Circuit), DP (Designer - APR), DL (Designer - Layout)
+ PST : Planed Start Time, YYWW.D notation, 1938 means Y2019/WW38 , 1938.1 means Y2019/WW38/Monday, 1938.5 means Y2019/WW38/Friday
+ PFT : Planed Finish Time, Planned finished date committed in SoW
+ Depend : Task dependency
+ Milestone : milestone achieved when the task is completed
+ Deliverables: database or file should be delivered once task is done. 
+    - Form : D(PhaseID)-F##-(Description)
+    - Data : D(PhaseID)-D##-(Description)
+  :  Detail desciption of the Task
+{| class="wikitable"
+|+Project (Top-Level) Tasks Breakdown Table
+|'''Phase'''
+|'''Task ID'''
+|'''Task  Title'''
+|'''Owner'''
+|'''PIC'''
+|'''PST'''
+|'''PFT'''
+|'''Depend'''
+|'''Milestone'''
+|'''Deliverables'''
+|'''Comments'''
+|-
+| rowspan="6" |P0-Kickoff
+|TP0-100
+|Prepare contract & SoW
+|AM
+|Tommy Chieh
+|1933.1
+|1934.5
+|
+|
+|DP0-F01-Contract
+DP0-F02-SoW
+|Sales prepare PO contract, PM/PL prepare SoW
+|-
+|TP0-200
+|Host project kick off meeting
+|PM
+|Cyril Hsiao
+|1935.1
+|1935.5
+|
+|MP0.10
+|DP0-F03-DataCheckinChecklist
+|PM Review schedule and PL review SoW with customer
+|-
+|TP0-250
+|Setup weekly review meeting
+|PM
+|Cyril Hsiao
+|1936.1
+|1936.1
+|TP0-200
+|
+|
+|PM report schedule risk, PL report status and issue
+|-
+|TP0-300
+|Prepare technology library
+|PL
+|
+|1937.1
+|1937..5
+|
+|
+|
+|
+|-
+|TP0-400
+|Prepare training  meterial
+|PL
+|Longbin
+|1936.1
+|1937.5
+|
+|MP1.00
+|DP0-F04-TrainingDoc
+|PL host training to PD owners
+|-
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+| rowspan="3" |P1-Trial
+|TP1-100
+|Review design data for trial run
+|PM
+|Cyril Hsiao
+|1937.1
+|1937.5
+|
+|
+|DP1-F01-StableDataCheckinReport
+|
+|-
+|TP1-300
+|Trail DB design Implementation
+|PL
+|Longbin
+|1938.1
+|1939.1
+|
+|
+|
+|
+|-
+|TP1-999
+|Trial run design review meeting
+|PL
+|Longbin
+|1939.1
+|1940.1
+|
+|MP1.99
+|DP1-F02-TrialEvalReport
+|Review Design/Constraint/Floorplanl & PPA  Feasibility
+|-
+| rowspan="3" |P2-Stable
+|TP2-100
+|Review design data for stable run
+|PM
+|Cyril Hsiao
+|1940.1
+|1942.1
+|
+|
+|DP2-F01-StableDataCheckinReport
+|
+|-
+|TP2-300
+|Stable DB design Implementation
+|PL
+|Longbin
+|1940.1
+|1944.1
+|TP2-100
+|
+|
+|
+|-
+|TP2-999
+|Stable run design review meeting
+|PL
+|Longbin
+|1944.1
+|1944.5
+|
+|MP2.99
+|DP2-F02-StableEvalReport
+|
+|-
+| rowspan="3" |P3-Final
+|TP3-100
+|Review design data for final run
+|PM
+|Cyril Hsiao
+|1945.1
+|1945.1
+|
+|
+|DP3-F01-FinalDataCheckinReport
+|
+|-
+|TP3-300
+|Final DB design Implementation
+|PL
+|Longbin
+|1945.1
+|1948.1
+|TP3-100
+|
+|
+|
+|-
+|TP3-999
+|Final run design review meeting
+|PL
+|Longbin
+|1949.1
+|1949.5
+|
+|MP3.99
+|DP3-F02-TapeoutSignoffDoc
+|
+|-
+| rowspan="4" |P4-Tapeout
+|TP4-100
+|Prepare tapeout document
+|PL
+|Susan
+|1950.1
+|1950.1
+|TP3-999
+|
+|DP4-F01-TapeoutDoct
+|
+|-
+|TP4-200
+|Tapeout review meeting
+|PM
+|Cyril Hsiao
+|1951.1
+|1951.1
+|TP4-100
+|MP4.10
+|
+|
+|-
+|TP4-300
+|Release GDS for fabout
+|PM
+|Cyril Hsiao
+|1951.1
+|1951.1
+|
+|
+|DP4-D01-GDS
+|
+|-
+|TP4-999
+|Receive CP die from Fab
+|PM
+|
+|
+|
+|
+|MP4.99
+|
+|
+|-
+|P5-Sample
+|TP5-100
+|Receive Package Die
+|PM
+|
+|
+|
+|
+|
+|
+|
+|}
+
+====Sub Block Tasks====
+
+*Child Project Task ID  T<Phase>.<Child-ID>-###
+
+{| class="wikitable"
+|+Top chip integration Tasks Breakdown Table
+|'''Phase'''
+|'''Task ID'''
+|'''Task  Title'''
+|'''Owner'''
+|'''PIC'''
+|'''PST'''
+|'''PFT'''
+|'''Description'''
+|-
+| rowspan="6" |P1-Trial
+|TP1.chip-01
+|review trial database  meterial
+|PL
+|Longbin
+|1940.1
+|1945.1
+|
+|-
+|TP1.chip-02
+|review techlib/IP compleness
+|LE
+|Susan
+|1939.1
+|1939.1
+|make sure technology library installation
+|-
+|TP1.chip-03
+|run zero WL STA on trial netlist
+|FE
+|Carl
+|1939.1
+|1939.2
+|
+|-
+|TP1.chip-04
+|trial floorplan and review PPA
+|BE
+|Tommy
+|1938.1
+|1939.1
+|feasibility study
+|-
+|TP1.chip-##
+|(detail APR execution tasks)
+|BE
+|Tim
+|1939.1
+|1939.5
+|
+|-
+|TP1.chip-99
+|Trial run design review
+|PL
+|Longbin
+|1939.5
+|1939.5
+|
+|-
+| rowspan="6" |P2-Stable
+|TP2.chip-01
+|review design data for stable run
+|PL
+|
+|1940.1
+|1940.1
+|
+|-
+|TP2.chip-02
+|review techlib/IP revision
+|LE
+|Susan
+|1940.1
+|1940.1
+|
+|-
+|TP2.chip-03
+|run zero WL STA on stable netlist
+|FE
+|Carl
+|1940.1
+|1940.2
+|
+|-
+|TP2.chip-##
+|(detail APR execution tasks)
+|BE
+|Tim
+|1940.1
+|1946.1
+|
+|-
+|TP2.chip-90
+|Stable design database integration
+|BE
+|
+|1945.1
+|1946.1
+|
+|-
+|TP2.chip-99
+|Stable run design review
+|PL
+|
+|1946.1
+|1946.5
+|
+|-
+| rowspan="3" |P3-Final
+|TP3.chip-01
+|review design data for final run
+|PL
+|
+|
+|
+|
+|-
+|TP3.chip-02
+|Stable DB design integration
+|BE
+|
+|
+|
+|
+|-
+|TP3.chip-99
+|Final run design review
+|PL
+|
+|
+|
+|
+|}
+{| class="wikitable"
+|+Sub Block (Block1) Tasks Breakdown Table
+|'''Phase'''
+|'''Task ID'''
+|'''Task  Title'''
+|'''Owner'''
+|'''PIC'''
+|'''PST'''
+|'''PFT'''
+|'''Description'''
+|-
+| rowspan="5" |P1-Trial
+|T-P1.block1-01
+|review trial database  meterial
+|PL
+|Longbin
+|1940.1
+|1945.1
+|
+|-
+|T-P1.block1-02
+|review techlib compleness
+|TLD
+|Susan
+|1939.1
+|1939.1
+|make sure technology library installation
+|-
+|T-P1.block1-03
+|run zero WL STA on trial netlist
+|FE
+|Carl
+|1939.1
+|1939.2
+|
+|-
+|T-P1.block1-##
+|(detail APR execution tasks)
+|BE
+|Tim
+|1939.1
+|1939.5
+|feasibility study
+|-
+|T-P1.block1-99
+|Trial run design review
+|PL
+|Longbin
+|1939.1
+|1940.1
+|
+|-
+| rowspan="3" |P2-Stable
+|T-P2.block1-01
+|review design data for stable run
+|PL
+|
+|1940.1
+|1942.1
+|
+|-
+|T-P2.block1-90
+|Stable design database integration
+|BE
+|
+|1940.1
+|1946.1
+|
+|-
+|T-P2.block1-99
+|Stable run design review
+|PL
+|
+|1939.1
+|1940.1
+|
+|-
+| rowspan="3" |P3-Final
+|T-P3.block1-01
+|review design data for final run
+|PL
+|
+|
+|
+|
+|-
+|T-P3.block1-02
+|Stable DB design integration
+|BE
+|
+|
+|
+|
+|-
+|T-P3.block1-99
+|Final run design review
+|PL
+|
+|
+|
+|
+|}
+
+ <br />
+<HR />
+
+=='''''Project Execution'''''==
+===Milestone Schedule Tracking===
+
+*Need to record every event which cause the schedule change
+
+{| class="wikitable"
+|+Project Schedule Revision Table
+! colspan="4" |Phase
+!P0-Kickoff
+!P1-Trial
+!P2-Stable
+! colspan="2" |P3-Final
+! colspan="2" |P4-Tapeout
+!P5-Sample
+|-
+!WW
+!Event Date
+!Events
+!Milestone
+!MP0.00
+!MP1.00
+!MP2.00
+!MP3.00
+!MP3.99
+!MP4.00
+!MP4.50
+!MP5.00
+|-
+|18W40
+|2018/10/01
+|RFQ & SoW review Meeting
+|MS4.00
+|'''2018/12/02'''
+|'''2019/01/22'''
+|'''2019/02/10'''
+|'''2019/03/01'''
+|'''2019/04/01'''
+|'''2019/04/01'''
+|'''2019/04/08'''
+|'''2019/05/15'''
+|-
+|18W50
+|2018/12/10
+|Kick off meeting
+|MP0.00
+|'''''<u>2018/12/10</u>'''''
+|2019/01/30
+|2019/02/10
+|2019/03/01
+|2019/04/01
+|2019/04/01
+|2019/04/08
+|2019/05/15
+|-
+|19W04
+|2019/01/30
+|Trial-In data review meeting
+|MP1.00
+|
+|'''''<u>2019/01/30</u>'''''
+|2019/02/10
+|2019/03/05
+|2019/04/05
+|2019/04/05
+|2019/04/068
+|2019/05/15
+|-
+|19W05
+|2019/02/01
+|ECO - Spec change
+|EC1.01
+|
+|
+|2019/02/15
+|2019/03/15
+|2019/04/15
+|2019/04/15
+|2019/04/22
+|2019/05/20
+|-
+|19W07
+|2019/02/15
+|Stabl-In data review meeting
+|MP2.00
+|
+|
+|'''''<u>2019/02/15</u>'''''
+|2019/03/15
+|2019/04/15
+|2019/04/15
+|2019/04/22
+|2019/05/20
+|-
+|19W11
+|2019/03/14
+|Final-In data review
+|MP3.00
+|
+|
+|
+|'''<u>2019/03/15</u>'''
+|2019/04/15
+|2019/04/15
+|2019/04/22
+|2019/05/20
+|-
+|19W13
+|2019/04/01
+|ECO - Timing Closure
+|EC3.01
+|
+|
+|
+|
+|'''<u>2019/04/20</u>'''
+|2019/04/20
+|2019/04/22
+|2019/05/20
+|-
+|19W17
+|2019/04/20
+|Tapeout Review
+|MP4.00
+|
+|
+|
+|
+|
+|'''''<u>2019/04/25</u>'''''
+|'''''<u>2019/04/26</u>'''''
+|2019/05/25
+|-
+|19W21
+|2019/05/25
+|Sample Out
+|MP5.00
+|
+|
+|
+|
+|
+|
+|
+|'''<u>''2019/05/25''</u>'''
+|}
+
+  
+<HR />
+
+===[[Task Tracking Table]]===
+ Phase ID
+ Task ID - contains the creation date and series number  TYYMMDD-XX.YY.ZZ (sub tasks)
+ Task Title - Task desciption within 100 words
+ Owner - There is only one owner for each task ( other members should be listed in the Support Column)
+ EST - Estimated Start Time
+ EFT - Estimated Finish Time  (deliver the solution), if not decided yet, use TBD (To be determined)
+ Start - Real Start Time, WW notation, 1938 means Y2019/WW38 , 1938.1 means Y2019/WW38/Monday, 1938.5 means Y2019/WW38/Friday
+ Finish - Real Finish Time, SoW planned finished date
+ Status/Progress -  TBS,TBD (0%) /  WIP (1~99%)  / Done (100%) / Cancelled (-1% ~ -99%)
+ Effort -  Man power allocated & spend
+ Risk - S-Stopper, H-high, M-medium, L-low
+ Comments -   if the status is TBD, describe when will it be decided  if the status is WIP, describe current working content or report  If the status is Done, put the report file name  if the status is Cancel, describe the reason
+
+{| class="wikitable"
+|+Tasks Schedule Tracking Tale
+|'''Phase'''
+|'''Task ID'''
+|'''Task  Title'''
+|'''Owner'''
+|'''EST'''
+|'''EFT'''
+|'''Start'''
+|'''Finsh'''
+|'''Status'''
+|'''Progress'''
+|'''Effort'''
+|'''Risk'''
+|'''Commets'''
+|-
+| rowspan="2" |P0-Kickoff
+|TP0-01
+|Prepare contract & SoW
+|AM
+|1938.1
+|1939.1
+|1938.1
+|1939.1
+|Done
+|100%
+|0.8
+|S
+|3-way NDA holding in customer site
+|-
+|TP0-02
+|Host project kick off meeting
+|PM
+|1939.1
+|1940.1
+|1939.1
+|1940.1
+|Done
+|100%
+|1.0
+|
+|
+|-
+| rowspan="4" |P1-Trial
+|TP1-01
+|Prepare training  meterial
+|PL
+|1940.1
+|1940.5
+|1940.1
+|1940.5
+|Done
+|100%
+|4.0
+|
+|Process technology file is missing
+|-
+|TP1-02
+|Setup weekly Review meeting
+|PM
+|1939.1
+|1939.1
+|1939.1
+|1939.1
+|Done
+|100%
+|1.0
+|
+|
+|-
+|TP1-03
+|Trail DB Design Implementation
+|PL
+|1939.1
+|1940.1
+|1939.1
+|
+|WIP
+|20%
+|1.0
+|S
+|PD resource is not allocated
+|-
+|TP1-99
+|Trial Run Design Review
+|PL
+|1940.1
+|1940.3
+|1940.2
+|
+|TBD
+|0%
+|0.0
+|
+|
+|-
+| rowspan="3" |P2-Stable
+|TP2-01
+|Review design data for stable run
+|PM
+|1942.1
+|1942.5
+|
+|
+|TBS
+|0%
+|0.0
+|
+|
+|-
+|TP2-02
+|Stable DB Design Implementation
+|PL
+|1940.1
+|1946.1
+|
+|
+|TBS
+|0%
+|0.0
+|H
+|Disk Space / Server could be issue
+|-
+|TP2-99
+|Stable Run Design Review
+|PL
+|1946.1
+|1946.1
+|
+|
+|TBD
+|0%
+|0.0
+|
+|
+|}
+
+===[[Resource Tacking Table|Resource Tacking Table]]===
+{| class="wikitable"
+|+Resource (Accumulation) Tracking Table
+!Phase
+!Budget
+!Consumed
+!1936
+!1937
+!1938
+!1939
+!1940
+!1941
+!1942
+!1943
+!1944
+!1945
+!1946
+!1947
+!1948
+!1949
+!1950
+!1951
+!1952
+!2001
+!2002
+|-
+|P0-Kickoff
+|8
+|8
+|1
+|4
+|8
+|8
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+|P1-Trial
+|200
+|250
+|
+|
+|10
+|20
+|100
+|150
+|180
+|210
+|230
+|250
+|250
+|
+|
+|
+|
+|
+|
+|
+|
+|-
+|P2-Stable
+|400
+|450
+|
+|
+|
+|
+|10
+|20
+|50
+|100
+|150
+|200
+|400
+|450
+|
+|
+|
+|
+|
+|
+|
+|-
+|P3-Final
+|800
+|50
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|10
+|20
+|50
+|
+|
+|
+|
+|
+|
+|
+|-
+|P4-Tapeout
+|10
+|1
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|1
+|1
+|
+|
+|
+|
+|
+|
+|
+|-
+|P5-Pilot
+|20
+|0
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|}
+
+=='''''<u>Project Closure</u>'''''==
+
+===Postmortum Review (Lesson & Leant)===
