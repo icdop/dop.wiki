@@ -1,0 +1,117 @@
+Design Version Control (DVC) is a utility for chip designer to management design database in a structure mechanism.  It use SVN (subversion) as version control engine.
+
+==Design Version Control Setup ([https://github.com/icdop/dvc/blob/2018_1107a/README.md github])==
+
+====[[Project Directory Structure|Create Project Directory]] - IT====
+===Setup Unix environment variable - [[CAD]]===
+Example:
+ ;######################################################
+ ;## create project specific CSHRC.dvc                ##
+ ;######################################################
+ 
+ % vi /projects/N13301A/flow/CSHRC.dvc
+ 
+ setenv DVC_HOME /tools/icdop/dvc
+ setenv PATH     $DVC_HOME/bin:$PATH
+ setnev PRJ_ROOT /projects/N13301A
+ setenv SVN_ROOT  $PRJ_ROOT/svn
+ setenv SVN_MODE  svn
+ setenv SVN_HOST  svn_server
+ setenv SVN_PORT  13301
+ 
+ 
+ ;######################################################
+ ;## source the CSHRC.dvc to acces the DVC utility    ##
+ ;######################################################
+ 
+ % source $PRJ_ROOT/flow/CSHRC.dvc
+
+<HR />
+===Initialize project specific svn file server  - CAD===
+- The SVN server is initialized with the following parameters:
+ 
+   $SVN_ROOT : svn repository root path, need to be set first
+ 
+   $SVN_MODE : svn | file -- server db access mode
+   $SVN_HOST : server host name -- only been used in svn server mode
+   $SVN_PORT : server port name -- only been used in svn server mode
+ 
+ 
+ ;######################################################
+ ;## Init SVN DB with file access mode                ##
+ ;## (only svnadmin can init file server db)          ##
+ ;######################################################
+ 
+ % dvc_init_server \
+ 	--root $PRJ_ROOT/svn \
+ 	--mode file
+ 
+ ;######################################################
+ ;## Start a SVN server for other members to access   ##
+ ;######################################################
+ 
+ % dvc_init_server \
+ 	--root $PRJ_ROOT/svn \
+ 	--mode svn \
+ 	--host $SVN_HOST -port $SVN_PORT
+<HR />
+==Design Version Control Execution Flow:==
+
+==== [[Design Data Directory Structure|Create Design Data Directory]] - [[CAD]] ====
+ ;######################################################
+ ;## dvc_create_project   <project_id>                ##
+ ;######################################################
+ 
+ % dvc_create_project N13301A
+ 
+ - When a project is created, there will be one repository under:
+ 
+   $SVN_ROOT/<project_id>/
+ 
+ - Project config files are copied from $DVC_HOME/etc/conf/:
+ 
+   $SVN_ROOT/<project_id>/conf/
+   
+
+<HR />
+===Create design folder for members to check-in data - Technical Lead===
+Example:
+ ;######################################################
+ ;## source the CSHRC.dvc to acces the DVC utility    ##
+ ;######################################################
+ 
+ % source /projects/N13301A/flow/CSHRC.dvc
+ 
+ ;######################################################
+ ;## dvc_checkout_project   <proj_name> [<local_path>]##
+ ;######################################################
+ % dvc_checkout_project N13301A _
+ 
+ ;######################################################
+ ;## dvc_create_folder   <phase>/<block>/<stage>/<version>
+ ;######################################################
+ 
+ % dvc_create_folder   P1-trial/block1/000-DATA/170910-ww38-place
+
+<HR />
+===Checkin design data into design folder - Designer===
+Example:
+ ;######################################################
+ ;## source the CSHRC.dvc to acces the DVC utility    ##
+ ;######################################################
+ 
+ % source /projects/N13301A/flow/CSHRC.dvc
+ 
+ ;######################################################
+ ;## dvc_checkout_project   <proj_name> [<local_path>]##
+ ;######################################################
+ % dvc_checkout_project N13301A _
+ 
+ % dvc_checkout_folder P1-trial/block1/000-DATA/170910-ww38-place
+ 
+ % dvc_copy_object /some_rundir_path/design.v       design.v
+ % dvc_link_object /some_rundir_path/design.spef.gz design.spef.gz
+ 
+ % dvc_list_folder [--recursive]
+ 
+ % dvc_checkin_folder
