@@ -1,0 +1,29 @@
+
+==Project User Account Usage Model==
+
+1. Separate regular user account and project user account
+
+ 	regular user account - brianli
+ 	project user account - n13301ua0
+ 
+ 	* project design data should be kept in project execution environment under project accounts.
+ 
+ 	* Project user account assignment table:
+ 	
+        Example:
+ 		n13301ua0 : albertli
+ 		n13301ub0 : kevinwu
+ 		n13301ub1 : mattwu
+ 		n13301uc0 : susanho
+ 		n13301ud0 : brianli
+2. Login to regular user account and then rsh/ssh to project account
+ 
+ 	* use $HOME/.rhosts to control which user can login to specific project account
+ 
+ 	Example: 
+ 		/projects/N13301A/users/n13301ua0/.rhosts
+ 		+ albertli
+3. Execute data management & design implementation job from associate project user account
+ 
+ 	* all unix job actions should be recorded into tracking database
+ 	* machine resource and tool license usage should be recorded
