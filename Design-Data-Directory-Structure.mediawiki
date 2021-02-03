@@ -1,0 +1,46 @@
+==Design Data Directory Structure:==
+
+$DESIGN_PROJT/		(Project Repository Root)
+ 	$DESIGN_PHASE/
+ 		$DESIGN_BLOCK/
+ 			$DESIGN_STAGE/
+ 				$DESIGN_VERSN/
+
+
+<HR />
+[[File:DVC Design Hierarchy.png|thumb|755x755px|DVC Design Folder Hierarchy]]
+
+==='''Design Folder Naming Rule'''===
+===='''Phase Name (defined by project manager):'''====
+
+     P1-trial , P2-stable, P3-final, P4-tapeout, ...
+
+<BR>
+
+===='''Block Name (defined by design manager):'''====
+
+     chip, cpu, gpu, ddr, sub1, ...
+
+<BR>
+===='''Stage Name (defined based on tool execution flow):'''====
+
+        000-DATA
+        100-CIRCUIT
+        200-LOGIC
+        300-DFT
+        400-APR
+        500-SIGNOFF
+        600-TAPEOUT
+        700-TESTING
+        800-PACKAGE
+        900-SYSTEM
+
+<BR>
+
+===='''Version Name (defined by technical leader)''':====
+
+     <DBSRC_DATE>-<DBDST_WEEK>-<REMARK>
+      170910-ww38-ftp
+      170910-ww39-scan
+      170910-ww40-apr
+      170910-ww42-eco
