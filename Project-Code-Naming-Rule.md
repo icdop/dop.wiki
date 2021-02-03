@@ -1,5 +1,6 @@
 <code>
 Format : tfppccr
+
  * t - project type
                  I - Internal training
  		P - Platform project
