@@ -34,8 +34,6 @@
 *[[File:Bootstrap-4.5.0-examples.zip|alt=Bootstrap-4.5.0-examples.zip|none|thumb]]
 *[[File:Paper-dashboard-master.zip|alt=Paper-dashboard-master.zip|none|thumb]]
 
-=='''Socle SOC-Imp'''==
-
 ===Introduction===
 
 ===Execution Flow===
