@@ -1,0 +1,41 @@
+=='''Design Operation Platform'''==
+
+===Design Utility Modules===
+
+*DCM - Design Collateral Management
+*[[DVC]] - [[Design Version Control]]
+*DFA - Design Flow Automation
+*DQR - Design Quality Review
+
+===Project Directory Management===
+
+*[[Project Code Naming Rule]]
+*[[Project Directory Structure]]
+
+===Project User Account Management===
+
+*[[Project User Account Naming Rule]]
+*[[Project User Account Usage Model]]
+
+*
+
+=='''Design Dashboard Kits'''==
+===jQuery===
+
+*[[File:JQuery.rar|alt=jQuery Pack|none|thumb]]
+
+===Bootstrap Zip file===
+
+*[[File:Bootstrap-4.5.0.zip|alt=Bootstrap-4.5.0.zip|none|thumb]]
+*[[File:Bootstrap-4.5.0-dist.zip|alt=Bootstrap-4.5.0-dist|none|thumb]]
+
+===Dashboard Template===
+
+*[[File:Bootstrap-4.5.0-examples.zip|alt=Bootstrap-4.5.0-examples.zip|none|thumb]]
+*[[File:Paper-dashboard-master.zip|alt=Paper-dashboard-master.zip|none|thumb]]
+
+=='''Socle SOC-Imp'''==
+
+===Introduction===
+
+===Execution Flow===
