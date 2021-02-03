@@ -1,0 +1,188 @@
+{| class="wikitable"
+|+Layout Outsource Project Tasks Tracking Tale
+|'''Task ID'''
+|'''Task  Title'''
+|'''Type'''
+|'''Owner'''
+|PRA
+|'''PST'''
+|'''PFT'''
+|'''ETA'''
+|Effort
+|'''Status'''
+|'''Progress (%)'''
+|'''Dependency'''
+|'''Stake Holder'''
+|
+|'''Commets'''
+|-
+|T191101-01
+|Prepare Training  Contract amend
+|Legal
+|Image
+|1
+|1938.1
+|1939.1
+|W38.1
+|0.8
+|WIP
+|80%
+|　
+|
+|
+|Remove  item #4 and #7
+|-
+|T191101-02
+|Confirm contract  with Emma
+|Meeting
+|Image
+|1
+|1939.1
+|1940.1
+|W40.1
+|1.0
+|WIP
+|80%
+|T191101-1
+|
+|
+|contract  wording item #7
+|-
+|T191101-03
+|Prepare Training  meterial
+|Document
+|Emma
+|5
+|1940.1
+|1945.1
+|W44.1
+|1.0
+|WIP
+|20%
+|　
+|
+|
+|10/1-10/25
+|-
+|T191101-04
+|Discuss Training  Schedule
+|Meeting
+|Roger
+|1
+|1939.1
+|1939.1
+|W39.1
+|0.5
+|TBS
+|0%
+|　
+|Susan
+|
+|Probably  on 10/28-10/30
+|-
+|T191101-05
+|Prepare Machine/Account
+|Execution
+|Susan
+|5
+|1938.1
+|1939.1
+|W39.1
+|
+|Done
+|100%
+|　
+|
+|
+|Machine  is at gest room G1
+16nm project account is ready
+7nm project account is waiting for Socle email account
+|-
+|T191101-06
+|Discuss Experience  Sharing Topics
+|Meeting
+|Susan
+|5
+|1939.1
+|1940.1
+|W40.1
+|
+|TBS
+|0%
+|　
+|
+|
+|Topics  send out  on 8/9. Schedule reference to  191101-3
+|-
+|T191101-07
+|Review Layout  Service Scope and Schedule
+with Consult Contract
+|Legal
+|Roger
+|10
+|1940.1
+|1942.1
+|W42.1
+|
+|WIP
+|20%
+|T191101-2
+|Susan
+|
+|Layout  Service with SOW
+Add Layout Consult item
+|-
+|T191101-08
+|Execute Layout  Service
+|Execution
+|Jason
+|30
+|1940.1
+|1946.1
+|W46.1
+|
+|TBS
+|0%
+|　
+|Roger
+Susan
+|
+|9am  9/17 discuss with Emma
+1.帥通提供工時記錄表
+
+2.Layout Consult before 09/30
+
+09/17pm@A
+09/25am@TrainingRoom 
+0930@A whole day
+
+3.Layout Service finish before 10/25
+|-
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|}
+
+#Task ID - contains the creation date and series number  TYYMMDD-SS
+#Task Title -
+#Type  - Legal, Docment, Meeting, Execution
+#Owner - There is only one owner for each task ( other members should be listed in the Support Column)
+#PRA - Planned Resource Allocation, MD notation
+#PST - Planed Start Time, WW notation, 1938 means Y2019/WW38 , 1938.1 means Y2019/WW38/Monday, 1938.5 means Y2019/WW38/Friday
+#PFT - Planed Finish Time, SoW planned finished date
+#ETA - Estimated Time Available (deliver the solution), if not decided yet, use TBD (To be determined)
+#Effort -  Man power spend
+#Status (Progress) - Using Percentage , TBS (0%) /  WIP (1~99%)  / Done (100%) / Cancelled (-1% ~ -99%)
+#Comments -   if the status is TBD, describe when will it be decided  if the status is WIP, describe current working content or report  If the status is Done, put the report file name  if the status is Cancel, describe the reason
