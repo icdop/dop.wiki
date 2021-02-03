@@ -1,0 +1,34 @@
+
+==Project Account Naming Rule==
+Example :
+
+ Project code - N13301A 
+ 
+ - Project User Group
+ 
+ 	- n13301A  : Project Master Group 
+ 	- n13301Aa : Project Manager Group 
+ 	- n13301Ab : Backend Group (APR)
+ 	- n13301Ac : CAD Group (Library/Design Kit/EDA Tool/Memory Compiler)
+ 	- n13301Ad : Data Management Group
+ 	- n13301Ae : IP RD Engineering Group
+ 	- n13301Af : Frontend Group (RTL Coding, Synthesis, Simulation, DFT)
+ 
+ - Project User Account
+ 
+ 	- n13301Aa0 : Project Manager
+ 		- n13301Aa1 : FAE 1
+ 		- n13301Aa2 : FAE 2
+ 	- n13301Ab0 : Project Technical Lead (Backend)
+ 		- n13301Ab1 : block APR owner 1
+ 		- n13301Ab2 : block APR owner 2
+ 	- n13301Ac0 : Library/Design Kit Manager
+ 		- n13301Ac1 : CAD flow script owner 1
+ 		- n13301Ac2 : CAD flow script owner 2
+ 	- n13301Ad0 : Design Data Management
+ 	- n13301Ae0 : Project Technincal Lead (IP RD)
+ 		- u13301Ae1 : IP RD owner 1 (DDR)
+ 		- u13301Ae2 : IP RD owner 2 (GPIO)
+ 	- n13301Af0 : Project Technical Lead (Frontend)
+ 		- n13301Af1 : block RTL owner 1
+ 		- n13301Af2 : block RTL owner 2
